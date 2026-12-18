@@ -364,8 +364,8 @@ export declare const GENERATED_FEATURE_MODULES: readonly [{
     readonly author: {
         readonly author: "takan003";
         readonly authorUrl: "https://github.com/takan003";
-        readonly version: "0.0.150";
-        readonly releasedAt: "2026-11-11";
+        readonly version: "0.0.151";
+        readonly releasedAt: "2026-12-04";
     };
     readonly provides: {
         readonly student: true;
@@ -390,6 +390,10 @@ export declare const GENERATED_FEATURE_MODULES: readonly [{
         readonly admin: "/admin/self-directed-learning";
     };
     readonly changelog: [{
+        readonly version: "0.0.151";
+        readonly releasedAt: "2026-12-04";
+        readonly notes: ["Canva 授權 cookie 金鑰改由模組專屬 CANVA_CLIENT_SECRET 派生，不再讀取宿主 SESSION_SECRET；沙箱啟用後仍可運作。", "既有 Canva 授權會失效一次，重新操作即可。"];
+    }, {
         readonly version: "0.0.150";
         readonly releasedAt: "2026-11-11";
         readonly notes: ["module.json 新增選填 marketName（市集卡片名稱可與功能入口 label 分開）；目前與 label 相同，市集顯示不變。"];

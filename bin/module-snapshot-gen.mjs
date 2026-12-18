@@ -126,12 +126,19 @@ fs.writeFileSync(
 
 const constantsPath = path.join(SDK_ROOT, "src", "constants.mjs");
 const constants = fs.readFileSync(constantsPath, "utf-8");
-const updated = constants.replace(
+let updated = constants.replace(
   /export const HOST_SURFACE_SNAPSHOT = "[^"]*";/,
   `export const HOST_SURFACE_SNAPSHOT = "${hostVersion}";`
 );
-if (updated === constants) {
-  fail("無法更新 src/constants.mjs 的 HOST_SURFACE_SNAPSHOT");
+updated = updated.replace(
+  /export const DEFAULT_HOST_VERSION = "[^"]*";/,
+  `export const DEFAULT_HOST_VERSION = "${hostVersion}";`
+);
+if (
+  !updated.includes(`export const HOST_SURFACE_SNAPSHOT = "${hostVersion}";`) ||
+  !updated.includes(`export const DEFAULT_HOST_VERSION = "${hostVersion}";`)
+) {
+  fail("無法更新 src/constants.mjs 的 HOST_SURFACE_SNAPSHOT／DEFAULT_HOST_VERSION");
 }
 fs.writeFileSync(constantsPath, updated);
 

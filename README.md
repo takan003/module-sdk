@@ -22,7 +22,7 @@
 
 ```bash
 # 靜態檢查（零依賴，Node ≥20）
-node bin/module-check.mjs <模組資料夾> [--host-version 0.697] [--json]
+node bin/module-check.mjs <模組資料夾> [--host-version 0.704] [--json]
 # 退出碼 0＝通過（warning 不擋）；1＝有 error
 
 # 影子 tsc（快照模式；需環境有 tsc，或借主程式的）
@@ -40,7 +40,7 @@ node bin/module-snapshot-gen.mjs --host ../campus-toolkit
 ```json
 {
   "devDependencies": {
-    "module-sdk": "github:takan003/module-sdk#v1.0.0"
+    "module-sdk": "github:takan003/module-sdk#v1.4.15"
   }
 }
 ```
@@ -60,8 +60,8 @@ B 是衍生工具，不是規則來源；B 的 allowlist／snapshots 與 E／F�
 ## 穩定性承諾【E4】
 
 同一 `contractVersion`（目前 `1`）內，§3.3 允許面**只增不改不刪**；破壞性變更才遞增版本。
-`snapshots/` 已對應宿主 `0.697`（`HOST_SURFACE_SNAPSHOT`），由快照產生器從主程式宣告檔產生；
-`module:check` 預設也比對宿主 `0.697`（`DEFAULT_HOST_VERSION`，跟隨主程式目前版本）。
+`snapshots/` 已對應宿主 `0.704`（`HOST_SURFACE_SNAPSHOT`），由快照產生器從主程式宣告檔產生；
+`module:check` 預設也比對宿主 `0.704`（`DEFAULT_HOST_VERSION`，跟隨主程式目前版本）。
 `npm test` 的 golden modules 會同時跑 `module:check` 與影子 tsc（快照模式）；
 設定 `SHADOW_TSC_HOST=1` 可改用主程式真實型別的宿主模式。
 
@@ -96,8 +96,7 @@ B 是衍生工具，不是規則來源；B 的 allowlist／snapshots 與 E／F�
 
 ## 維護者：CI 與分支保護
 
-請在 GitHub repo 的 **Settings → Branches** 把 `CI / test` 設為 required status check，
-避免未通過測試的變更直接進 `main`。
+已設定 `main` branch protection：需開 PR（單人維護期 approvals 0）、required status check 為 `test`（workflow `CI` 的 job 名稱）、分支須跟上最新、禁止 force push／刪除並 enforce admins；`main` 不可直接 push。
 
 ## 安全性
 
